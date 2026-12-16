@@ -7,7 +7,7 @@ Run inside tickbench-client:1:
 
 Clock (client side): start = COPY submitted; copy_finished = sys.text_import_log reports finished;
 queryable = count() equals the manifest total. Then waits for disk to settle; with --convert, converts every
-day except the last to Parquet and settles again. Verifies every symbol against the manifest.
+day to Parquet and settles again. Verifies every symbol against the manifest.
 """
 
 import argparse
@@ -71,9 +71,8 @@ def main():
     if a.convert:
         tc = time.perf_counter()
         s.mark("convert_start")
-        sql(a.host, f"ALTER TABLE {a.table} CONVERT PARTITION TO PARQUET WHERE ts < '{last_day}'")
-        while sql(a.host, f"SELECT count() FROM table_partitions('{a.table}') "
-                          f"WHERE name < '{last_day}' AND NOT isParquet")[0][0] != 0:
+        sql(a.host, f"ALTER TABLE {a.table} CONVERT PARTITION TO PARQUET WHERE ts <= '{last_day}T23:59:59.999999Z'")
+        while sql(a.host, f"SELECT count() FROM table_partitions('{a.table}') WHERE NOT isParquet")[0][0] != 0:
             time.sleep(0.05)
         r["convert_s"] = round(time.perf_counter() - tc, 3)
         s.mark("converted")

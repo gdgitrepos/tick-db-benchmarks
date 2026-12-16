@@ -1,0 +1,11 @@
+# 11958734 stored S0001 trades; places where equal timestamps are stored out of trade-ID order: 3
+# stored order of the S0001 trades at the first such timestamp (ts, trade_id, price)
+2026-11-02T14:43:02.334248Z,1000688718,11408000000
+2026-11-02T14:43:02.334248Z,1000688717,11408000000
+2026-11-02T14:43:02.334248Z,1000688719,11408000000
+2026-11-02T14:43:02.334248Z,1000688720,11408000000
+2026-11-02T14:43:02.334248Z,1000688721,11408000000
+2026-11-02T14:43:02.334248Z,1000688722,11408000000
+2026-11-02T14:43:02.334248Z,1000688723,11408000000
+# what ASOF JOIN returns for the first trade of another symbol that matches that timestamp
+{"query":"SELECT * FROM (SELECT a.ts AS ts, a.symbol AS symbol, b.ts AS s0001_ts, b.trade_id AS s0001_trade_id, b.price AS s0001_price FROM (SELECT ts, symbol FROM trades WHERE symbol <> 'S0001') a ASOF JOIN (SELECT ts, trade_id, price FROM trades WHERE symbol = 'S0001') b) WHERE s0001_ts = '2026-11-02T14:43:02.334248Z' LIMIT 1","columns":[{"name":"ts","type":"TIMESTAMP"},{"name":"symbol","type":"SYMBOL"},{"name":"s0001_ts","type":"TIMESTAMP"},{"name":"s0001_trade_id","type":"LONG"},{"name":"s0001_price","type":"LONG"}],"timestamp":0,"dataset":[["2026-11-02T14:43:02.334375Z","S0943","2026-11-02T14:43:02.334248Z",1000688723,11408000000]],"count":1}

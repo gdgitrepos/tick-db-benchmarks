@@ -1,0 +1,1 @@
+{"query":"SELECT build()","columns":[{"name":"build()","type":"STRING"}],"timestamp":-1,"dataset":[["Build Information: QuestDB 10.2.0, JDK 25.0.2, Commit Hash 14d560b27e6911828f7315496e90d0209aec8831"]],"count":1}

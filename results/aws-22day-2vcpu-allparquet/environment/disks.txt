@@ -1,0 +1,17 @@
+NAME         MODEL                              SIZE TYPE FSTYPE   MOUNTPOINT
+loop0                                          28.4M loop squashfs /snap/amazon-ssm-agent/13349
+loop1                                          32.5M loop squashfs /snap/snapd/28332
+loop2                                            74M loop squashfs /snap/core22/3177
+nvme1n1      Amazon EC2 NVMe Instance Storage 435.9G disk ext4     /mnt/bench
+nvme0n1      Amazon Elastic Block Store          30G disk          
+├─nvme0n1p1                                    28.9G part ext4     /
+├─nvme0n1p13                                   1023M part ext4     /boot
+├─nvme0n1p14                                      4M part          
+└─nvme0n1p15                                    106M part vfat     /boot/efi
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        28G  3.8G   25G  14% /
+/dev/nvme1n1    428G  197G  210G  49% /mnt/bench
+
+/dev/root / ext4 rw,relatime,discard,errors=remount-ro,commit=30 0 0
+/dev/nvme1n1 /mnt/bench ext4 rw,noatime 0 0

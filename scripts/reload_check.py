@@ -3,8 +3,8 @@ not gain rows and must still match the manifest exactly.
 
 Run inside tickbench-client:1 on the loaded table:
   scripts/client.sh reload_check.py --set reh5 --days 2026-11-03 2026-11-05 --out /results/.../reload.json
-Each day's CSV (/import/daily-DAY/trades.csv) is sent through the HTTP import endpoint (/imp). Give one day stored as
-Parquet and the last (native) day.
+Each day's CSV (/import/daily-DAY/trades.csv) is sent through the HTTP import endpoint (/imp). Give a middle day and
+the last day.
 """
 import argparse
 import json

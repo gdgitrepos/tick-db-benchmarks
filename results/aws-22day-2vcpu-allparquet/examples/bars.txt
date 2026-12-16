@@ -1,0 +1,6 @@
+# QuestDB: first three one-minute bars of S0001
+{"query":"SELECT ts, symbol, first(price) AS open, max(price) AS high, min(price) AS low, last(price) AS close FROM trades WHERE symbol = 'S0001' SAMPLE BY 1m ALIGN TO CALENDAR LIMIT 3","columns":[{"name":"ts","type":"TIMESTAMP"},{"name":"symbol","type":"SYMBOL"},{"name":"open","type":"LONG"},{"name":"high","type":"LONG"},{"name":"low","type":"LONG"},{"name":"close","type":"LONG"}],"timestamp":0,"dataset":[["2026-11-02T14:30:00.000000Z","S0001",11401000000,11406000000,11380000000,11391000000],["2026-11-02T14:31:00.000000Z","S0001",11391000000,11431000000,11390000000,11429000000],["2026-11-02T14:32:00.000000Z","S0001",11429000000,11439000000,11412000000,11417000000]],"count":3}
+# The same three bars from the CSV (open and close by timestamp, then trade ID)
+2026-11-02T14:30:00.000000Z S0001 11401000000 11406000000 11380000000 11391000000
+2026-11-02T14:31:00.000000Z S0001 11391000000 11431000000 11390000000 11429000000
+2026-11-02T14:32:00.000000Z S0001 11429000000 11439000000 11412000000 11417000000

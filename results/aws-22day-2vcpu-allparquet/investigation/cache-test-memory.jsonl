@@ -1,0 +1,7 @@
+{"label": "a-restart-cache-dropped", "utc": "2026-12-16T20:54:13Z", "meminfo_kb": {"MemFree": 14368436, "MemAvailable": 14391084, "Cached": 910296, "Mapped": 223520}, "questdb": "506.2MiB / 15.33GiB"}
+{"label": "b-straight-after", "utc": "2026-12-16T21:03:14Z", "meminfo_kb": {"MemFree": 320588, "MemAvailable": 14250964, "Cached": 14783172, "Mapped": 13560624}, "questdb": "2.066GiB / 15.33GiB"}
+{"label": "c-cache-dropped-no-restart", "utc": "2026-12-16T21:12:31Z", "meminfo_kb": {"MemFree": 1260400, "MemAvailable": 14145848, "Cached": 13746436, "Mapped": 12946400}, "questdb": "4.344GiB / 15.33GiB"}
+{"label": "d-restart-cache-kept", "utc": "2026-12-16T21:21:46Z", "meminfo_kb": {"MemFree": 335560, "MemAvailable": 14348828, "Cached": 14864804, "Mapped": 204080}, "questdb": "464.4MiB / 15.33GiB"}
+{"label": "before-bars", "utc": "2026-12-16T21:29:31Z", "meminfo_kb": {"MemFree": 255308, "MemAvailable": 14206968, "Cached": 14813948, "Mapped": 11861544}, "questdb": "4.046GiB / 15.33GiB"}
+{"label": "e-after-two-bars-queries", "utc": "2026-12-16T21:37:49Z", "meminfo_kb": {"MemFree": 4378248, "MemAvailable": 5808476, "Cached": 2286536, "Mapped": 1411492}, "questdb": "9.173GiB / 15.33GiB"}
+{"label": "f-straight-after-e", "utc": "2026-12-16T21:46:04Z", "meminfo_kb": {"MemFree": 304316, "MemAvailable": 5811572, "Cached": 6362220, "Mapped": 4766672}, "questdb": "10.18GiB / 15.33GiB"}

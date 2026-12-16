@@ -138,13 +138,13 @@ out = [f"# Summary of `{root.name}`", "", f"Trials found: {len(trials)}. Medians
 if "disk" in S:
     out += [f"Input: {S['rows']:,} simulated trades, {gb(S['csv_bytes'])} of CSV.", "",
             "## 1. Disk", "", "| Layout | Table size | % of CSV |", "|---|---|---|",
-            f"| Older days as Parquet, last day native | {gb(S['disk']['table_bytes_parquet_layout']['median'])} | {rng(S['disk']['parquet_pct_of_csv'], '{:.1f}')} |",
+            f"| Parquet layout (every day converted) | {gb(S['disk']['table_bytes_parquet_layout']['median'])} | {rng(S['disk']['parquet_pct_of_csv'], '{:.1f}')} |",
             f"| All native | {gb(S['disk']['table_bytes_native']['median'])} | {rng(S['disk']['native_pct_of_csv'], '{:.1f}')} |",
             "", f"Peak volume use during the load, above the empty instance: {gb(S['disk']['peak_volume_bytes_above_baseline']['median'])}.", "",
             "## 2. Backfill", "",
             f"- CSV to verified full count: {rng(S['backfill']['backfill_s'])} s",
             f"- Rows per second: {rng(S['backfill']['rows_per_s'], '{:,.0f}')}",
-            f"- Conversion of older days to Parquet: {rng(S['backfill']['convert_s'])} s",
+            f"- Conversion to Parquet: {rng(S['backfill']['convert_s'])} s",
             f"- Every load matched the manifest: {S['backfill']['all_verified']}", ""]
 if "velocity" in S:
     out += ["## 3. Arrival rate still queryable within one second", "",

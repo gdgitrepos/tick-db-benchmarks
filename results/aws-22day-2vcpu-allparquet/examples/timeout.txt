@@ -1,0 +1,2 @@
+# QDB_QUERY_TIMEOUT=1s; the query is the per-symbol check over one day
+{"query":"SELECT symbol, count(), min(trade_id), max(trade_id), sum(qty) FROM trades ORDER BY symbol","error":"timeout, query aborted [fd=1604170285534, runtime=1022ms, timeout=1000ms]","position":0}

@@ -1,0 +1,4 @@
+{"label": "load", "utc": "2026-12-16T13:30:13Z", "loadavg": ["1.40", "2.30", "2.30"], "MemTotal": 16464039936, "MemFree": 14421082112, "MemAvailable": 14459723776, "Cached": 951332864, "SwapTotal": 0}
+{"label": "cold-ohlc", "utc": "2026-12-16T14:35:10Z", "loadavg": ["1.64", "2.34", "2.61"], "MemTotal": 16464039936, "MemFree": 14679212032, "MemAvailable": 14671036416, "Cached": 905183232, "SwapTotal": 0}
+{"label": "cold-asof", "utc": "2026-12-16T14:39:48Z", "loadavg": ["2.72", "2.90", "2.82"], "MemTotal": 16464039936, "MemFree": 14663950336, "MemAvailable": 14662598656, "Cached": 912957440, "SwapTotal": 0}
+{"label": "velocity", "utc": "2026-12-16T15:19:10Z", "loadavg": ["3.29", "2.89", "2.47"], "MemTotal": 16464039936, "MemFree": 14561574912, "MemAvailable": 14561411072, "Cached": 913756160, "SwapTotal": 0}
