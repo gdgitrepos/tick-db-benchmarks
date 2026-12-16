@@ -1,0 +1,4 @@
+instance-type: i4i.large
+placement/region: us-east-2
+placement/availability-zone: us-east-2a
+ami-id: ami-0d5994d8bd96ddfb9
