@@ -1,0 +1,12 @@
+{"table": "trades", "tag": "", "query": "ohlc_basket", "label": "cold", "run": 0, "t_first_s": 3.1159, "t_last_s": 3.117, "rows": 14722, "verified": true, "groups": 50, "bars": 14722}
+{"table": "trades", "tag": "", "query": "asof_basket", "label": "cold", "run": 0, "t_first_s": 5.2815, "t_last_s": 5.2826, "rows": 50, "verified": true, "symbols": 50, "joined_rows": 716142, "tie_exact": true}
+{"table": "trades", "tag": "", "query": "ohlc", "label": "cold", "run": 0, "t_first_s": 323.9496, "t_last_s": 324.1757, "rows": 169202, "verified": true, "groups": 169202, "bars": 48462556}
+{"table": "trades", "tag": "", "query": "ohlc_basket", "label": "warm", "run": 0, "t_first_s": 2.7401, "t_last_s": 2.7402, "rows": 14722, "verified": true, "groups": 50, "bars": 14722}
+{"table": "trades", "tag": "", "query": "asof_basket", "label": "warm", "run": 0, "t_first_s": 4.5148, "t_last_s": 4.5149, "rows": 50, "verified": true, "symbols": 50, "joined_rows": 716142, "tie_exact": true}
+{"table": "trades", "tag": "", "query": "ohlc", "label": "warm", "run": 0, "t_first_s": 347.6944, "t_last_s": 348.2427, "rows": 169202, "verified": true, "groups": 169202, "bars": 48462556}
+{"table": "trades", "tag": "", "query": "ohlc", "label": "warm", "run": 1, "t_first_s": 348.3887, "t_last_s": 348.9135, "rows": 169202, "verified": true, "groups": 169202, "bars": 48462556}
+{"table": "trades", "tag": "", "query": "asof_basket", "label": "warm", "run": 1, "t_first_s": 4.5189, "t_last_s": 4.519, "rows": 50, "verified": true, "symbols": 50, "joined_rows": 716142, "tie_exact": true}
+{"table": "trades", "tag": "", "query": "ohlc_basket", "label": "warm", "run": 1, "t_first_s": 2.3088, "t_last_s": 2.3089, "rows": 14722, "verified": true, "groups": 50, "bars": 14722}
+{"table": "trades", "tag": "", "query": "ohlc_basket", "label": "warm", "run": 2, "t_first_s": 1.7473, "t_last_s": 1.7474, "rows": 14722, "verified": true, "groups": 50, "bars": 14722}
+{"table": "trades", "tag": "", "query": "asof_basket", "label": "warm", "run": 2, "t_first_s": 3.6921, "t_last_s": 3.6922, "rows": 50, "verified": true, "symbols": 50, "joined_rows": 716142, "tie_exact": true}
+{"table": "trades", "tag": "", "query": "ohlc", "label": "warm", "run": 2, "t_first_s": 343.2884, "t_last_s": 343.8022, "rows": 169202, "verified": true, "groups": 169202, "bars": 48462556}

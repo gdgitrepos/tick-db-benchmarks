@@ -1,0 +1,241 @@
+{
+ "format": "normalized trades CSV (DECISIONS.md D8)",
+ "data": "SIMULATED trades; not from any exchange",
+ "columns": [
+  "ts",
+  "symbol",
+  "trade_id",
+  "price",
+  "qty",
+  "exchange"
+ ],
+ "timestamp": "ISO 8601 UTC, microseconds, Z suffix",
+ "price_qty_scale": 100000000,
+ "sum_qty_unit": "1e-8",
+ "sum_price_x_qty_unit": "1e-16",
+ "order": [
+  "ts",
+  "symbol",
+  "trade_id"
+ ],
+ "csv": {
+  "rows": 2506567759,
+  "bytes": 176229778850,
+  "files": [
+   {
+    "day": "2026-11-02",
+    "file": "daily-2026-11-02/trades.csv",
+    "rows": 113941358,
+    "bytes": 7944684495,
+    "sha256": "9f3d5a79c48eae9de817e21d676273afa7678260405c6210d72683175f44f558"
+   },
+   {
+    "day": "2026-11-03",
+    "file": "daily-2026-11-03/trades.csv",
+    "rows": 113931542,
+    "bytes": 7944260074,
+    "sha256": "ec3f9ddeea8d7ef3121a55e3ff0fd44bb2b784a184b4bf2f5b8def33285fb241",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-04",
+    "file": "daily-2026-11-04/trades.csv",
+    "rows": 113953604,
+    "bytes": 7945649583,
+    "sha256": "8536f60ffc8fa1ee4b60e6664e8a22f700b0d56e0e0844bce6e888b4c886f9c1",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-05",
+    "file": "daily-2026-11-05/trades.csv",
+    "rows": 113926051,
+    "bytes": 7943766626,
+    "sha256": "7a9ebfc31715e51cd5ab7a2a3df983def539200a27feb38444af06daca2b61ff",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-06",
+    "file": "daily-2026-11-06/trades.csv",
+    "rows": 113936214,
+    "bytes": 7944397469,
+    "sha256": "ff15e111a6f33d14cbddc363b6d096d4ee588822d15037a823e52489db02c08b",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-09",
+    "file": "daily-2026-11-09/trades.csv",
+    "rows": 113933307,
+    "bytes": 7941490792,
+    "sha256": "c0b71bf4ab629b49f496deaf70963398043698a1ee0eb940733b2d38031550c8",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-10",
+    "file": "daily-2026-11-10/trades.csv",
+    "rows": 113940107,
+    "bytes": 7944223516,
+    "sha256": "4a7d6a8b439680c58bd5d6e457209bd03c193cf30c3dd5d0f8aec72ce218b6d0",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-11",
+    "file": "daily-2026-11-11/trades.csv",
+    "rows": 113951213,
+    "bytes": 7941126674,
+    "sha256": "563f52c3947a9f4c4a72d1ba776109de49506fd7b88675fba97cbeaa4064213d",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-12",
+    "file": "daily-2026-11-12/trades.csv",
+    "rows": 113923468,
+    "bytes": 7939403312,
+    "sha256": "176b2a0c00700f21ff3db279c05f2d6c3228dde36fbe2b951bb53c328ce6cec6",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-13",
+    "file": "daily-2026-11-13/trades.csv",
+    "rows": 113917028,
+    "bytes": 8052399530,
+    "sha256": "44b4d0bc2dabe60fd04829708148fe9b818ef1e59b7352a621f51f8bd1f35c4e",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-16",
+    "file": "daily-2026-11-16/trades.csv",
+    "rows": 113945248,
+    "bytes": 8054629312,
+    "sha256": "9be21252c1f222c1a2b46725115ffdc32f086849a96beac776a211f4d3cbe840",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-17",
+    "file": "daily-2026-11-17/trades.csv",
+    "rows": 113924179,
+    "bytes": 8053962435,
+    "sha256": "3e95339dfd2d870785c016f8b6cc19d81fa14a266a4519361bebfa6e514f02da",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-18",
+    "file": "daily-2026-11-18/trades.csv",
+    "rows": 113928493,
+    "bytes": 8056477956,
+    "sha256": "1316e65a75ac56f638e3c51b36e022ebd0ed83fe02bfb0f162e25ab0be254b77",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-19",
+    "file": "daily-2026-11-19/trades.csv",
+    "rows": 113938432,
+    "bytes": 8057845102,
+    "sha256": "7511aab6bbb47a64676e0486ed3419aa68171fff122ebc28f4274a5467f966b1",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-20",
+    "file": "daily-2026-11-20/trades.csv",
+    "rows": 113940737,
+    "bytes": 8058506765,
+    "sha256": "43872e119dfe6e4ee2b971e522a6b89a387c20b1e912693e3fb4819f9ce41b82",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-23",
+    "file": "daily-2026-11-23/trades.csv",
+    "rows": 113954274,
+    "bytes": 8057942488,
+    "sha256": "0415069e68602990532823208064a55a941efa53c4776469eee18cc3b9cb169c",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-24",
+    "file": "daily-2026-11-24/trades.csv",
+    "rows": 113937057,
+    "bytes": 8058624077,
+    "sha256": "547ce3a6c466741c83054915362c7aadfa730fe215edd773bcce6155d73ef312",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-25",
+    "file": "daily-2026-11-25/trades.csv",
+    "rows": 113915505,
+    "bytes": 8057313188,
+    "sha256": "272515462da07280cafdd7a6946ac1e8ac785cb6506af63abe9e7b07c1a1c840",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-26",
+    "file": "daily-2026-11-26/trades.csv",
+    "rows": 113934126,
+    "bytes": 8058811213,
+    "sha256": "0c3a0c7ee33ac25b9d6afbabd009cb40f8c652824be4e5d6bcf6805f7f549282",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-27",
+    "file": "daily-2026-11-27/trades.csv",
+    "rows": 113921142,
+    "bytes": 8057430318,
+    "sha256": "0e0e3adce6367db7a0f3c865075581ac2d272f62203bba095ea7b3ac34f41e13",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-11-30",
+    "file": "daily-2026-11-30/trades.csv",
+    "rows": 113940523,
+    "bytes": 8058783395,
+    "sha256": "4fb68c51c86b44015005cb7e0318e5d7d3f7b1d8365209d5657504e6c46fd2b4",
+    "trimmed_to_rows": 5000000
+   },
+   {
+    "day": "2026-12-01",
+    "file": "daily-2026-12-01/trades.csv",
+    "rows": 113934151,
+    "bytes": 8058051328,
+    "sha256": "d1e82362895b60a300e5c01a2c3192fd6a7074ca09ced8f2a6255096907f1704",
+    "trimmed_to_rows": 5000000
+   }
+  ],
+  "file": "trades.csv",
+  "sha256": "745ccb5f47e21b6d6b3d4481ec173578b85b707b193436a789ce840145bac1cd",
+  "note": "daily files after the first were cut to their first 5000000 rows once joined; rows, bytes and sha256 under files describe them as generated"
+ },
+ "symbols": {
+  "count": 7691
+ },
+ "sources": [],
+ "generator": {
+  "script": "simulate3.py",
+  "script_sha256": "e6bf06ca6d3ede0355cc647e2ae7baf0482a7a090705b3fe0c7dbb2daf206960",
+  "seed": 20261102,
+  "start": "2026-11-02",
+  "days": 22,
+  "symbols": 7691,
+  "trades_per_day": 113900000.0,
+  "session_utc": "14:30-21:00",
+  "u_shape": 2.0,
+  "activity": "lognormal by rank",
+  "activity_sigma": 2.0,
+  "min_orders": 50,
+  "fill_continue": 0.5,
+  "odd_lot_share": 0.5,
+  "open_print": 0.01,
+  "close_print": 0.05,
+  "exchanges": "DQNPZKUVJYXBAMCH",
+  "off_exchange": 0.4,
+  "price_range": [
+   5.0,
+   500.0
+  ],
+  "annual_vol_range": [
+   0.2,
+   0.6
+  ]
+ },
+ "created_utc": "2026-12-17T01:03:09+00:00",
+ "python": "3.12.16",
+ "numpy": "2.5.5",
+ "pyarrow": "26.0.1"
+}

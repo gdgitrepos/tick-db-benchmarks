@@ -43,14 +43,16 @@ def wait_applied(host, table, poll=0.02):
 
 def verify_symbols(host, table, manifest, where=""):
     """Exact per-symbol check against a manifest dict. Returns (ok, details)."""
+    last = "off_exchange_rows" if "off_exchange_rows" in next(iter(manifest["symbols"].values())) else "buyer_maker_true"
+    flag = "exchange = 'D'" if last == "off_exchange_rows" else "is_buyer_maker"
     rows = sql(host, f"""
         SELECT symbol, count(), min(trade_id), max(trade_id), min(ts), max(ts), sum(qty),
                sum(cast(price AS DECIMAL(38,0)) * cast(qty AS DECIMAL(38,0))),
-               sum(CASE WHEN is_buyer_maker THEN 1 ELSE 0 END)
+               sum(CASE WHEN {flag} THEN 1 ELSE 0 END)
         FROM {table} {where} ORDER BY symbol""")
     got = {r[0]: [r[1], r[2], r[3], r[4], r[5], str(r[6]), str(r[7]), r[8]] for r in rows}
     want = {s: [v["rows"], v["first_trade_id"], v["last_trade_id"], v["first_ts"], v["last_ts"],
-                v["sum_qty"], v["sum_price_x_qty"], v["buyer_maker_true"]]
+                v["sum_qty"], v["sum_price_x_qty"], v[last]]
             for s, v in manifest["symbols"].items()}
     return got == want, {"got": got, "want": want} if got != want else {"symbols": sorted(got)}
 

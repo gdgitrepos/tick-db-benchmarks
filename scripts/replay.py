@@ -103,7 +103,7 @@ def main():
     reader = pcsv.open_csv(a.file or f"/import/{a.set}/trades.csv", read_options=pcsv.ReadOptions(block_size=64 << 20),
                            convert_options=pcsv.ConvertOptions(column_types={
         "ts": pa.timestamp("us", tz="UTC"), "symbol": pa.string(), "trade_id": pa.int64(), "price": pa.int64(),
-        "qty": pa.int64(), "is_buyer_maker": pa.bool_()}))
+        "qty": pa.int64(), "is_buyer_maker": pa.bool_(), "exchange": pa.string()}))
     parts = []
     for b in reader:
         ts_b = pa.compute.cast(b.column("ts"), pa.int64()).to_numpy()
@@ -119,6 +119,9 @@ def main():
     win = t.to_pandas()
     del t, parts
     win["symbol"] = win["symbol"].astype("category")
+    sym_cols = [c for c in ("symbol", "exchange") if c in win.columns]
+    if "exchange" in win.columns:
+        win["exchange"] = win["exchange"].astype("category")
     n = len(win)
     arr = (ts_win - w0) / 1e6 / a.speed                               # arrival offset of every trade, seconds
     plan = plan_batches(arr, a.batch, a.flush_ms / 1000.0)
@@ -149,7 +152,7 @@ def main():
             if due > now:
                 time.sleep(due - now)
             send_t[bi] = time.perf_counter() - t0
-            s.dataframe(win.iloc[i:j], table_name=a.table, symbols=["symbol"], at="ts")
+            s.dataframe(win.iloc[i:j], table_name=a.table, symbols=sym_cols, at="ts")
             s.flush()
             ack_t[bi] = time.perf_counter() - t0
         t_end = time.perf_counter() - t0

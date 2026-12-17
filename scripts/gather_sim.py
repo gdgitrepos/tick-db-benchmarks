@@ -1,4 +1,4 @@
-"""Gather a run_sim2.sh run into summary.json and summary.md (standard library only).
+"""Gather a run_sim2.sh or run_sim3.sh run into summary.json and summary.md (standard library only).
 
 Usage (pinned Python image, results mounted at /results):
   python -I /scripts/gather_sim.py /results/sim-rehearsal
@@ -16,6 +16,9 @@ LIMIT_S = 1.0
 KEEP_UP = 0.99
 US_PEAK_PER_S = 113.9e6 / (6.5 * 3600)          # CTA trade feed peak day, 3Q 2026, over a 6.5 h session
 root = Path(sys.argv[1])
+NAMES = {"ohlc_basket": "bars, 50 symbols, one day", "asof_basket": "as-of join, 50 symbols, one day",
+         "ohlc": "bars, all trades", "asof": "as-of join, all trades"}
+QIDS = []
 
 
 def med(xs):
@@ -51,7 +54,8 @@ for d in sorted(root.glob("trial-*"), key=lambda p: int(p.name.split("-")[1])):
     if (d / "queries.jsonl").exists():
         obs = [json.loads(l) for l in (d / "queries.jsonl").read_text().splitlines() if l.strip()]
         q = {}
-        for qid in ("ohlc", "asof"):
+        QIDS = [k for k in NAMES if any(o["query"] == k for o in obs)]
+        for qid in QIDS:
             cold = [o["t_last_s"] for o in obs if o["query"] == qid and o["label"] == "cold"]
             warm = [o["t_last_s"] for o in obs if o["query"] == qid and o["label"] == "warm"]
             q[qid] = {"cold_s": cold[0] if cold else None, "warm_s": med(warm), "warm_runs_s": warm,
@@ -105,7 +109,7 @@ if have("queries"):
     S["queries"] = {q: {"cold_s": med([t["queries"][q]["cold_s"] for t in have("queries")]),
                         "warm_s": med([t["queries"][q]["warm_s"]["median"] for t in have("queries") if t["queries"][q]["warm_s"]]),
                         "result_rows": have("queries")[0]["queries"][q]["result_rows"],
-                        "joined_rows": have("queries")[0]["queries"][q]["joined_rows"]} for q in ("ohlc", "asof")}
+                        "joined_rows": have("queries")[0]["queries"][q]["joined_rows"]} for q in QIDS}
     S["checks"] = {"timed_query_results": sum(t["query_observations"] for t in have("queries")),
                    "failed": sum(t["query_checks_failed"] for t in have("queries")),
                    "asof_runs_with_tie_check": sum(t["asof_runs_with_tie_check"] for t in have("queries")),
@@ -156,7 +160,7 @@ if "velocity" in S:
     out += ["", f"Highest rate held in every trial: {h:,.0f} trades/s, {h / US_PEAK_PER_S:.0f}x the US peak-day rate ({US_PEAK_PER_S:,.0f}/s)." if h else "No rate held in every trial.", ""]
 if "queries" in S:
     out += ["## 4. Large queries", "", "| Query | Result rows | Warm, s | Cold, s |", "|---|---|---|---|"]
-    for q, name in (("ohlc", "4a one-minute OHLC, all trades"), ("asof", "4b as-of join, all trades")):
+    for q, name in ((k, NAMES[k]) for k in QIDS):
         v = S["queries"][q]
         extra = f" (join of {v['joined_rows']:,} rows)" if v["joined_rows"] else ""
         out.append(f"| {name} | {v['result_rows']:,}{extra} | {rng(v['warm_s'], '{:.3f}')} | {rng(v['cold_s'], '{:.3f}')} |")
